@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def For API Config'
+define service ZUNE_SD_APICNFIG {
+  expose ZUNE_PV_APICNFIG;
+}

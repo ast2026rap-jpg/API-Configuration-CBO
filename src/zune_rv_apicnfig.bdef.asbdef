@@ -1,0 +1,37 @@
+managed;
+strict ( 2 );
+with draft;
+
+define behavior for ZUNE_RV_APICNFIG alias appconfig
+implementation in class zbp_une_rv_apicnfig unique
+persistent table zune_dt_apicnfig
+draft table zune_dt_apicnfd
+lock master total etag last_changed_at
+authorization master ( instance )
+etag master last_changed_at
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( numbering : managed ) sap_id;
+  field ( readonly ) sap_id;
+
+
+  mapping for zune_dt_apicnfig corresponding
+    {
+      sap_id          = sap_id;
+      user_id         = user_id;
+      pass            = pass;
+      created_by      = created_by;
+      created_at      = created_at;
+      last_changed_by = last_changed_by;
+      last_changed_at = last_changed_at;
+    }
+}
